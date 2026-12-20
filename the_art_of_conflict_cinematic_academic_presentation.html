@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ART OF CONFLICT — هنر مدیریت تعارض در سازمان</title>
+    
+    <!-- Fonts: Inter for English, Vazirmatn for Persian -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- PptxGenJS for Real Editable PPTX Export -->
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#242326',
+                        charcoalLight: '#302C30',
+                        burgundy: '#701F35',
+                        deepBurgundy: '#481321',
+                        ivory: '#F5F0E9',
+                        gold: '#B89A68',
+                        mutedGray: '#A8A2A3',
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Cinematic Editorial Styling */
+        body {
+            background-color: #161517;
+            color: #F5F0E9;
+            font-family: 'Vazirmatn', 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .ltr {
+            direction: ltr;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 16:9 Slide Container */
+        #slide-stage {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1280px;
+            max-height: calc(100vh - 140px);
+            background-color: #242326;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(184, 154, 104, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Subtle Swiss Grid Background Overlay */
+        .swiss-grid {
+            background-image: 
+                linear-gradient(to right, rgba(245, 240, 233, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 240, 233, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        /* Smooth Slide Transitions */
+        .slide-enter {
+            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbar for Speaker Notes & Drawer */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #242326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #481321;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #701F35;
+        }
+
+        /* Fullscreen Mode Adjustments */
+        :fullscreen #slide-stage {
+            max-width: 100vw;
+            max-height: 100vh;
+            width: 100vw;
+            height: 56.25vw;
+            box-shadow: none;
+        }
+        :fullscreen .hide-in-fs {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between">
+
+    <!-- Top Toolbar -->
+    <header class="hide-in-fs h-14 px-4 md:px-6 bg-charcoalLight/90 border-b border-ivory/10 flex items-center justify-between z-30 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-2.5 h-6 bg-burgundy rounded-sm"></div>
+            <div class="flex flex-col">
+                <span class="ltr text-xs font-black tracking-[0.2em] text-ivory">THE ART OF CONFLICT</span>
+                <span class="text-[10px] text-gold">هنر مدیریت تعارض در سازمان | دانشگاه آزاد تهران جنوب</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-3">
+            <!-- Jump to Slide Button -->
+            <button onclick="toggleDrawer()" class="px-3 py-1.5 text-xs bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <span class="hidden sm:inline">فهرست اسلایدها</span>
+            </button>
+
+            <!-- Presenter Notes Toggle -->
+            <button onclick="toggleNotes()" id="btn-notes" class="px-3 py-1.5 text-xs bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span class="hidden sm:inline">یادداشت سخنران</span>
+            </button>
+
+            <!-- Fullscreen Button -->
+            <button onclick="toggleFullscreen()" class="p-1.5 bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition" title="تمام‌صفحه">
+                <svg class="w-4 h-4 text-ivory" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+            </button>
+
+            <!-- Export Real PPTX Button -->
+            <button onclick="exportToPPTX()" id="btn-export" class="px-4 py-1.5 text-xs font-bold bg-burgundy hover:bg-deepBurgundy text-ivory border border-gold/40 rounded-lg shadow-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>دانلود فایل PPTX</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Stage -->
+    <main class="flex-1 flex items-center justify-center p-2 md:p-6 relative overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute w-96 h-96 bg-burgundy/20 rounded-full blur-[120px] -top-20 -right-20 pointer-events-none"></div>
+        <div class="absolute w-96 h-96 bg-gold/10 rounded-full blur-[120px] -bottom-20 -left-20 pointer-events-none"></div>
+
+        <!-- 16:9 Slide Canvas -->
+        <div id="slide-stage" class="rounded-xl swiss-grid flex flex-col justify-between">
+            <!-- Slide content dynamically rendered here -->
+        </div>
+
+        <!-- Speaker Notes Panel (Overlay bottom inside main) -->
+        <aside id="notes-panel" class="hidden hide-in-fs fixed bottom-16 right-4 left-4 md:left-auto md:w-[540px] max-h-64 bg-charcoalLight/95 backdrop-blur-xl border border-gold/30 rounded-xl shadow-2xl z-40 flex flex-col overflow-hidden">
+            <div class="px-4 py-2 bg-charcoal/80 border-b border-ivory/10 flex items-center justify-between">
+                <span class="text-xs font-bold text-gold flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-burgundy"></span>
+                    یادداشت سخنران (Speaker Notes) — اسلاید <span id="notes-slide-num">1</span>
+                </span>
+                <button onclick="toggleNotes()" class="text-mutedGray hover:text-ivory text-sm">&times;</button>
+            </div>
+            <div id="notes-content" class="p-4 text-sm leading-relaxed text-ivory/90 overflow-y-auto whitespace-pre-line"></div>
+        </aside>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="hide-in-fs h-14 px-4 md:px-6 bg-charcoalLight/90 border-t border-ivory/10 flex items-center justify-between z-30">
+        <!-- Progress Info -->
+        <div class="flex items-center gap-3 w-1/3">
+            <span class="ltr text-xs font-mono text-gold font-bold" id="slide-counter">01 / 29</span>
+            <div class="hidden sm:block flex-1 h-1 bg-charcoal rounded-full overflow-hidden max-w-[160px]">
+                <div id="progress-bar" class="h-full bg-burgundy transition-all duration-300" style="width: 3.4%;"></div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center justify-center gap-2 w-1/3">
+            <button onclick="prevSlide()" class="px-3 py-1.5 bg-charcoal hover:bg-burgundy/40 border border-ivory/15 rounded-lg text-xs transition flex items-center gap-1">
+                <span>قبلی</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <button onclick="nextSlide()" class="px-4 py-1.5 bg-burgundy hover:bg-deepBurgundy border border-gold/30 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                <span>بعدی</span>
+            </button>
+        </div>
+
+        <!-- Act Indicator -->
+        <div class="w-1/3 text-left">
+            <span id="act-indicator" class="ltr text-[10px] tracking-[0.15em] uppercase text-mutedGray font-semibold">ACT I — THE NATURE OF CONFLICT</span>
+        </div>
+    </footer>
+
+    <!-- Slide Overview Drawer -->
+    <div id="slide-drawer" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex justify-end">
+        <div class="w-full max-w-md bg-charcoalLight h-full border-r border-ivory/10 flex flex-col">
+            <div class="p-4 border-b border-ivory/10 flex items-center justify-between">
+                <h2 class="font-bold text-gold">فهرست ۲۹ اسلاید ارائه</h2>
+                <button onclick="toggleDrawer()" class="text-ivory/60 hover:text-ivory text-2xl leading-none">&times;</button>
+            </div>
+            <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-charcoalLight border border-gold/50 shadow-2xl text-xs font-semibold text-ivory flex items-center gap-3">
+        <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+        <span id="toast-msg">در حال پردازش...</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. OFFICIAL PROJECT METADATA & 29-SLIDE DATASET
+        // =========================================================================
+        const PROJECT_INFO = {
+            title: "THE ART OF CONFLICT",
+            subtitle: "The Psychology of Disagreement & The Art of Resolution",
+            persianTitle: "هنر مدیریت تعارض در سازمان",
+            course: "مبانی سازمان و مدیریت",
+            university: "دانشگاه آزاد اسلامی ـ واحد تهران جنوب",
+            professor: "جناب آقای داوود صالحی",
+            year: "۱۴۰۵–۱۴۰۶",
+            team: [
+                "۱. جناب آقای حسین پناهنده",
+                "۲. جناب آقای علی پورباقر صنعتی",
+                "۳. جناب آقای امیرعلی حیدری",
+                "۴. جناب آقای ابوالفضل سهرابی",
+                "۵. سرکار خانم پانیا جنیدی"
+            ]
+        };
+
+        const SLIDES = [
+            // ACT I — THE NATURE OF CONFLICT
+            {
+                id: 1, act: "ACT I — THE NATURE OF CONFLICT", layout: "cover",
+                enTitle: "THE ART\nOF CONFLICT",
+                enSubtitle: "The Psychology of Disagreement & The Art of Resolution",
+                faTitle: "هنر مدیریت تعارض در سازمان",
+                notes: "۱. توضیح علمی: خوشامدگویی به استاد گرامی جناب آقای داوود صالحی و دانشجویان محترم. این ارائه با رویکردی تحلیلی و مدیریتی به بررسی ریشه‌ها، مدل‌های علمی و مطالعه موردی تعارض در سازمان می‌پردازد.\n۲. نکته تکمیلی: تعارض نه یک خطای سیستمی، بلکه بخشی جدایی‌ناپذیر از پویایی انسانی در سازمان است.\n۳. جمله انتقال: پیش از ورود به تعاریف آکادمیک، اجازه دهید ارائه را با یک پرسش بنیادین آغاز کنیم."
+            },
+            {
+                id: 2, act: "ACT I — THE NATURE OF CONFLICT", layout: "question",
+                enTitle: "IS CONFLICT\nALWAYS BAD?",
+                faText: "«اگر همه افراد یک سازمان همیشه با هم موافق باشند، آیا آن سازمان واقعاً موفق است؟»",
+                subtext: "توافق همیشگی می‌تواند نشانه تفکر گروهی (Groupthink) و مرگ نوآوری باشد.",
+                notes: "۱. توضیح علمی: این سؤال برای به چالش کشیدن پیش‌داوری منفی نسبت به تعارض است. در ادبیات رفتار سازمانی، نبود تعارض مطلق نشانه رکود و بی‌تفاوتی است.\n۲. مثال کاربردی: شرکتی مثل کداک یا نوکیا که در درون خود دیدگاه‌های منتقدانه را سرکوب کردند، در مواجهه با تحولات بازار شکست خوردند.\n۳. جمله انتقال: با این نگاه جدید، بیایید ببینیم تعریف دقیق و علمی تعارض چیست."
+            },
+            {
+                id: 3, act: "ACT I — THE NATURE OF CONFLICT", layout: "definition",
+                enTitle: "THE REAL DEFINITION",
+                faTitle: "تعریف علمی تعارض سازمانی",
+                faText: "تعارض فرآیندی است که در آن یک طرف ادراک می‌کند طرف دیگر بر چیزی که برای او ارزشمند است، تأثیر منفی گذاشته یا در شرف گذاشتن است.",
+                bullets: ["ناسازگاری ادراک‌شده (Perceived Incompatibility)", "در اهداف، منافع، ارزش‌ها یا منابع", "واکنش احساسی و رفتاری متقابل"],
+                notes: "۱. توضیح علمی: واژه کلیدی در تعریف استفن رابینز، «ادراک‌شده» بودن است. حتی اگر ناسازگاری واقعی نباشد، صرفِ اینکه یکی از طرفین آن را احساس کند، تعارض آغاز شده است.\n۲. جمله انتقال: حالا این سؤال پیش می‌آید که چرا مدیریت این فرآیند تا این حد برای بقا و رشد سازمان حیاتی است؟"
+            },
+            {
+                id: 4, act: "ACT I — THE NATURE OF CONFLICT", layout: "comparison-two",
+                enTitle: "WHY IT MATTERS",
+                quote: "Conflict is inevitable. Destructive conflict is not.",
+                leftTitle: "تعارض مدیریت‌نشده", leftEn: "Unmanaged Conflict",
+                leftItems: ["فرسایش روحیه و بی‌اعتمادی", "افت بهره‌وری و اتلاف منابع", "ترک خدمت نیروهای متخصص"],
+                rightTitle: "مدیریت سازنده تعارض", rightEn: "Constructive Management",
+                rightItems: ["شکوفایی ایده‌های نوآورانه", "تصمیم‌گیری‌های دقیق‌تر", "هم‌افزایی و یادگیری تیمی"],
+                notes: "۱. توضیح علمی: هنر مدیر حذف تعارض نیست، بلکه هدایت انرژی آن از مسیر مخرب به مسیر سازنده است.\n۲. جمله انتقال: نگاه علم مدیریت به تعارض در طول تاریخ ثابت نبوده؛ بیایید سه مکتب فکری اصلی را مرور کنیم."
+            },
+            {
+                id: 5, act: "ACT I — THE NATURE OF CONFLICT", layout: "three-cols",
+                enTitle: "THREE SCHOOLS OF THOUGHT",
+                faTitle: "سه دیدگاه تاریخی درباره تعارض",
+                cols: [
+                    { num: "01", title: "دیدگاه سنتی", en: "Traditional View", desc: "دهه ۱۹۳۰ تا ۱۹۴۰: تعارض ذاتاً بد، مخرب و نشانه ضعف مدیریت است و باید کاملاً حذف شود." },
+                    { num: "02", title: "دیدگاه روابط انسانی", en: "Human Relations", desc: "دهه ۱۹۴۰ تا ۱۹۷۰: تعارض یک پدیده طبیعی و اجتناب‌ناپذیر در تمام گروه‌هاست و باید پذیرفته شود." },
+                    { num: "03", title: "دیدگاه تعاملی", en: "Interactionist View", desc: "رویکرد مدرن: سطح بهینه‌ای از تعارض برای زنده، خودانتقادگر و خلاق ماندن سازمان ضروری است." }
+                ],
+                notes: "۱. توضیح علمی: دیدگاه تعاملی بین تعارض کارکردی (سازنده) و غیرکارکردی (مخرب) تفاوت قائل می‌شود.\n۲. جمله انتقال: در پرده دوم، ساختار داخلی تعارض، انواع، سطوح و علل ریشه‌ای آن را کالبدشکافی می‌کنیم."
+            },
+
+            // ACT II — UNDERSTANDING THE CONFLICT
+            {
+                id: 6, act: "ACT II — UNDERSTANDING THE CONFLICT", layout: "three-cols",
+                enTitle: "TYPES OF CONFLICT",
+                faTitle: "سه نوع اصلی تعارض در سازمان",
+                cols: [
+                    { num: "T", title: "تعارض وظیفه‌ای", en: "Task Conflict", desc: "اختلاف بر سر محتوا و اهداف کار. در سطوح پایین تا متوسط می‌تواند سازنده باشد." },
+                    { num: "R", title: "تعارض رابطه‌ای", en: "Relationship Conflict", desc: "تنش و اصطکاک میان‌فردی و عاطفی. تقریباً همیشه مخرب و کاهنده بهره‌وری است." },
+                    { num: "P", title: "تعارض فرآیندی", en: "Process Conflict", desc: "اختلاف درباره «چگونگی» انجام کار و تقسیم مسئولیت‌ها میان اعضای تیم." }
+                ],
+                notes: "۱. توضیح علمی: پژوهش‌ها نشان می‌دهد تیم‌های موفق تعارض وظیفه‌ای دارند اما تعارض رابطه‌ای خود را در سطح حداقل نگه می‌دارند.\n۲. مثال: بحث بر سر استراتژی بازاریابی (وظیفه‌ای) مفید است، اما توهین به شخصیت همکار (رابطه‌ای) مخرب است."
+            },
+            {
+                id: 7, act: "ACT II — UNDERSTANDING THE CONFLICT", layout: "levels",
+                enTitle: "LEVELS OF CONFLICT",
+                faTitle: "چهار سطح تعارض از فرد تا سازمان",
+                levels: [
+                    { code: "L1", name: "درون‌فردی (Intrapersonal)", desc: "تضاد در ارزش‌ها، نقش‌ها یا اهداف در ذهن یک فرد." },
+                    { code: "L2", name: "میان‌فردی (Interpersonal)", desc: "اختلاف نظر یا تنش عاطفی بین دو همکار یا مدیر و کارمند." },
+                    { code: "L3", name: "درون‌گروهی (Intragroup)", desc: "تنش و دودستگی بین اعضای یک تیم یا دپارتمان واحد." },
+                    { code: "L4", name: "میان‌گروهی (Intergroup)", desc: "رقابت یا تضاد منافع بین دو واحد، مثل فروش و مالی." }
+                ],
+                notes: "۱. توضیح علمی: هرچه سطح تعارض بالاتر رود، دامنه اثرگذاری و پیچیدگی مدیریت آن نیز افزایش می‌یابد.\n۲. جمله انتقال: اما چه عواملی این سطوح مختلف تعارض را شعله‌ور می‌کنند؟"
+            },
+            {
+                id: 8, act: "ACT II — UNDERSTANDING THE CONFLICT", layout: "grid-six",
+                enTitle: "ROOT CAUSES",
+                faTitle: "شش علت ریشه‌ای تعارض در سازمان",
+                items: [
+                    { title: "کمیابی منابع", en: "Scarce Resources", desc: "رقابت بر سر بودجه، زمان، تجهیزات و نیروی انسانی محدود." },
+                    { title: "ناسازگاری اهداف", en: "Goal Incompatibility", desc: "زمانی که هدف یک واحد در تضاد با هدف واحد دیگر است." },
+                    { title: "ابهام در نقش", en: "Role Ambiguity", desc: "نامشخص بودن دقیق شرح وظایف و مرزهای مسئولیت." },
+                    { title: "ارتباطات ضعیف", en: "Poor Communication", desc: "سوءتفاهم، انتقال ناقص اطلاعات و فیلترشدن پیام‌ها." },
+                    { title: "تفاوت‌های شخصیتی", en: "Personality Differences", desc: "تضاد در سبک‌های کاری، ارزش‌ها و نگرش‌های فردی." },
+                    { title: "رقابت بر سر قدرت", en: "Power Competition", desc: "تلاش برای کسب نفوذ، کنترل منابع و تصمیم‌گیری." }
+                ],
+                notes: "۱. توضیح علمی: تشخیص دقیق ریشه تعارض نیمی از مسیر حل آن است. بسیاری از مدیران با علائم سطحی می‌جنگند در حالی که علت ساختاری است.\n۲. جمله انتقال: پیامد این علل همیشه یکسان نیست؛ بیایید دو روی سکه تعارض را مقایسه کنیم."
+            },
+            {
+                id: 9, act: "ACT II — UNDERSTANDING THE CONFLICT", layout: "comparison-two",
+                enTitle: "THE TWO SIDES",
+                quote: "Same fire: it can warm the house or burn it down.",
+                leftTitle: "پیامدهای مخرب", leftEn: "Destructive Outcomes",
+                leftItems: ["کاهش ارتباطات باز و همکاری", "ایجاد جبهه‌گیری و رفتار سیاسی", "افزایش استرس و فرسودگی شغلی"],
+                rightTitle: "پیامدهای سازنده", rightEn: "Constructive Outcomes",
+                rightItems: ["بهبود کیفیت تصمیم‌گیری", "تحریک خلاقیت و نوآوری", "افزایش شفافیت و بازنگری در فرآیندها"],
+                notes: "۱. توضیح علمی: تعارض مانند آتش است؛ می‌تواند خانه را گرم کند یا بسوزاند.\n۲. جمله انتقال: برای کنترل این آتش، باید چرخه شکل‌گیری و تشدید تعارض را بشناسیم."
+            },
+            {
+                id: 10, act: "ACT II — UNDERSTANDING THE CONFLICT", layout: "cycle",
+                enTitle: "THE CONFLICT CYCLE",
+                faTitle: "چرخه شش‌مرحله‌ای تعارض",
+                steps: [
+                    "۱. تعارض بالقوه (Potential)",
+                    "۲. ادراک (Perception)",
+                    "۳. هیجان (Emotion)",
+                    "۴. رفتار (Behavior)",
+                    "۵. پیامد (Outcome)",
+                    "۶. بازخورد (Feedback)"
+                ],
+                notes: "۱. توضیح علمی: این چرخه نشان می‌دهد که تعارض ناگهانی اتفاق نمی‌افتد. اگر مدیر در مرحله ادراک یا هیجان مداخله کند، از بروز رفتارهای مخرب جلوگیری خواهد شد.\n۲. جمله انتقال: اکنون وارد پرده سوم می‌شویم: علم و مدل‌های کلاسیک و مدرن مدیریت تعارض."
+            },
+
+            // ACT III — THE SCIENCE OF CONFLICT MANAGEMENT
+            {
+                id: 11, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "tki-matrix",
+                enTitle: "THOMAS-KILMANN MODEL",
+                faTitle: "مدل دوبعدی توماس-کیلمن (TKI)",
+                notes: "۱. توضیح علمی: مدل TKI بر دو محور «قاطعیت» (میزان توجه به منافع خود) و «همکاری» (میزان توجه به منافع طرف مقابل) استوار است.\n۲. نکته تکمیلی: این دو محور پنج سبک مختلف پاسخ به تعارض را پدید می‌آورند."
+            },
+            {
+                id: 12, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "five-styles",
+                enTitle: "FIVE CONFLICT MODES",
+                faTitle: "پنج سبک اصلی مدیریت تعارض",
+                styles: [
+                    { name: "رقابت (Competing)", desc: "قاطعیت بالا، همکاری پایین — برد-باخت" },
+                    { name: "همکاری (Collaborating)", desc: "قاطعیت بالا، همکاری بالا — برد-برد" },
+                    { name: "سازش (Compromising)", desc: "تعادل میانه — هر دو طرف بخشی را می‌بخشند" },
+                    { name: "اجتناب (Avoiding)", desc: "قاطعیت پایین، همکاری پایین — عقب‌نشینی موقت" },
+                    { name: "همراهی (Accommodating)", desc: "قاطعیت پایین، همکاری بالا — باخت-برد" }
+                ],
+                notes: "۱. توضیح علمی: هیچ سبک واحدی ذاتاً برتر نیست؛ اثربخشی هر سبک به موقعیت، فوریت زمان و اهمیت رابطه بستگی دارد.\n۲. جمله انتقال: بیایید دو سبک پرکاربرد رقابت و همکاری را دقیق‌تر مقایسه کنیم."
+            },
+            {
+                id: 13, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "comparison-two",
+                enTitle: "COMPETING & COLLABORATING",
+                quote: "Use power in crisis. Use partnership for the future.",
+                leftTitle: "سبک رقابت (Competing)", leftEn: "High Assertive / Low Cooperative",
+                leftItems: ["در بحران‌ها و نیاز به تصمیم فوری", "حفاظت از اصول حیاتی و اخلاقی", "اجرای تصمیمات نامحبوب اما ضروری"],
+                rightTitle: "سبک همکاری (Collaborating)", rightEn: "High Assertive / High Cooperative",
+                rightItems: ["وقتی منافع هر دو طرف حیاتی است", "یافتن راه‌حل خلاقانه و ماندگار", "زمانی که حفظ رابطه بلندمدت مهم است"],
+                notes: "۱. توضیح علمی: سبک همکاری بهترین نتایج را می‌دهد اما زمان‌بر و نیازمند اعتماد متقابل است. سبک رقابت سریع است اما ممکن است دلخوری ایجاد کند."
+            },
+            {
+                id: 14, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "three-cols",
+                enTitle: "COMPROMISING, AVOIDING, ACCOMMODATING",
+                faTitle: "مقایسه سه سبک تکمیلی مدیریت تعارض",
+                cols: [
+                    { num: "C", title: "سازش (Compromising)", en: "Middle Ground", desc: "مناسب زمانی که قدرت طرفین برابر است و وقت محدود است؛ هر دو امتیاز می‌دهند تا به توافق سریع برسند." },
+                    { num: "A", title: "اجتناب (Avoiding)", en: "Withdraw", desc: "زمانی که موضوع کم‌اهمیت است یا هیجانات بسیار بالاست و نیاز به فرصت برای آرام‌شدن طرفین وجود دارد." },
+                    { num: "M", title: "همراهی (Accommodating)", en: "Yield", desc: "وقتی موضوع برای طرف مقابل بسیار مهم‌تر است یا می‌خواهید حسن نیت خود را برای آینده نشان دهید." }
+                ],
+                notes: "۱. توضیح علمی: مدیر حرفه‌ای انعطاف‌پذیر است و متناسب با شرایط، بین این پنج سبک جابه‌جا می‌شود."
+            },
+            {
+                id: 15, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "rahim",
+                enTitle: "RAHIM'S MODEL (ROCI-II)",
+                faTitle: "مدل پنج‌سبکی دکتر افضل‌الرحیم",
+                styles: [
+                    { name: "یکپارچه‌سازی (Integrating)", note: "معادل Collaborating" },
+                    { name: "تسلیم و تمکین (Obliging)", note: "معادل Accommodating" },
+                    { name: "سلطه‌جویی (Dominating)", note: "معادل Competing" },
+                    { name: "اجتناب (Avoiding)", note: "معادل Avoiding" },
+                    { name: "سازش (Compromising)", note: "معادل Compromising" }
+                ],
+                notes: "۱. توضیح علمی: مدل رحیم بر محورهای «توجه به خود» (Concern for Self) و «توجه به دیگران» (Concern for Others) استوار است و یکی از معتبرترین ابزارهای پژوهشی رفتار سازمانی در دانشگاه‌ها محسوب می‌شود."
+            },
+            {
+                id: 16, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "blanchard",
+                enTitle: "KEN BLANCHARD'S APPROACH",
+                faTitle: "رویکرد کاربردی کن بلانچارد در گفت‌وگو و عملکرد",
+                steps: [
+                    { num: "01", title: "آماده‌سازی (Prepare)", desc: "بررسی دقیق داده‌ها، واقعیت‌ها و هدف از گفت‌وگو پیش از جلسه." },
+                    { num: "02", title: "گفت‌وگو (Discuss)", desc: "برقراری مکالمه‌ای شفاف، بدون قضاوت و با تمرکز بر رفتار نه شخصیت." },
+                    { num: "03", title: "توافق بر مسئله و علل", desc: "رسیدن به درک مشترک درباره مشکل و ریشه‌های اصلی آن." },
+                    { num: "04", title: "همکاری برای عملکرد (Partner)", desc: "تدوین برنامه اقدام مشترک و پیگیری مستمر نتایج." }
+                ],
+                notes: "۱. نکته علمی مهم: رویکرد کن بلانچارد یک چارچوب کاربردی برای گفت‌وگو و حل مسائل عملکردی/رفتاری است، نه یک مدل پنج‌سبکی مستقل تعارض.\n۲. جمله انتقال: پس از رویکردهای مدیریتی، به یکی از مشهورترین نظریه‌های مذاکره در جهان می‌رسیم."
+            },
+            {
+                id: 17, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "four-grid",
+                enTitle: "PRINCIPLED NEGOTIATION",
+                faTitle: "چهار اصل مذاکره اصولی فیشر و یوری (هاروارد)",
+                cards: [
+                    { num: "01", title: "جداسازی افراد از مسئله", en: "Separate People from the Problem", desc: "با افراد نرم و محترمانه، و با مسئله قاطع و منطقی برخورد کنید." },
+                    { num: "02", title: "تمرکز بر منافع نه مواضع", en: "Focus on Interests", desc: "بپرسید «چرا» این خواسته وجود دارد، نه فقط «چه» می‌خواهند." },
+                    { num: "03", title: "خلق گزینه‌های متعدد", en: "Generate Options", desc: "پیش از تصمیم‌گیری، راه‌حل‌های خلاقانه برای سود متقابل بسازید." },
+                    { num: "04", title: "استفاده از معیارهای عینی", en: "Objective Criteria", desc: "داوری را بر پایه آمار، استانداردها و منطق بازار قرار دهید." }
+                ],
+                notes: "۱. توضیح علمی: کتاب «رسیدن به توافق» (Getting to Yes) نوشته راجر فیشر و ویلیام یوری سنگ‌بنای مذاکره حرفه‌ای مدرن است."
+            },
+            {
+                id: 18, act: "ACT III — THE SCIENCE OF CONFLICT MANAGEMENT", layout: "comparison-two",
+                enTitle: "POSITION VS INTEREST",
+                quote: "Don't fight over positions. Understand the interests behind them.",
+                leftTitle: "مواضع ظاهری (Positions)", leftEn: "What people say they want",
+                leftItems: ["مدیر فروش: «باید ۲۰٪ تخفیف بدهیم!»", "مدیر مالی: «نباید هیچ تخفیفی بدهیم!»", "نتیجه: بن‌بست و تقابل مستقیم"],
+                rightTitle: "منافع واقعی (Interests)", rightEn: "Why they want it",
+                rightItems: ["مدیر فروش: جذب مشتری و رشد سهم بازار", "مدیر مالی: حفظ حاشیه سود و پایداری مالی", "نتیجه: امکان طراحی راه‌حل مشترک"],
+                notes: "۱. توضیح علمی: این مثال دقیقاً پیش‌درآمد مطالعه موردی ما در پرده پنجم است. وقتی از مواضع به منافع حرکت می‌کنیم، فضای همکاری باز می‌شود."
+            },
+
+            // ACT IV — FROM THEORY TO PRACTICE
+            {
+                id: 19, act: "ACT IV — FROM THEORY TO PRACTICE", layout: "four-grid",
+                enTitle: "THE MANAGER'S ROLE",
+                faTitle: "چهار نقش کلیدی مدیر در مدیریت تعارض",
+                cards: [
+                    { num: "01", title: "میانجی (Mediator)", desc: "کمک بی‌طرفانه به دو طرف برای شنیدن دیدگاه یکدیگر." },
+                    { num: "02", title: "تسهیل‌گر (Facilitator)", desc: "مدیریت فضای جلسه و حفظ تمرکز بر حل مسئله." },
+                    { num: "03", title: "تصمیم‌گیرنده (Decision Maker)", desc: "ورود قاطعانه در صورت بن‌بست و بحران سازمانی." },
+                    { num: "04", title: "فرهنگ‌ساز (Culture Builder)", desc: "ایجاد امنیت روانی برای بیان سالم اختلاف‌نظرها." }
+                ],
+                notes: "۱. توضیح علمی: مدیر نباید صرفاً اختلاف را سرکوب کند؛ باید آن را به یک مسئله قابل حل و فرصت یادگیری تبدیل نماید."
+            },
+            {
+                id: 20, act: "ACT IV — FROM THEORY TO PRACTICE", layout: "table",
+                enTitle: "METHODS OF RESOLUTION",
+                faTitle: "مقایسه روش‌های حل تعارض در سازمان",
+                rows: [
+                    { m: "مذاکره (Negotiation)", d: "گفت‌وگوی مستقیم بین طرفین", c: "کنترل بالا، سرعت مناسب" },
+                    { m: "میانجی‌گری (Mediation)", d: "حضور شخص ثالث بی‌طرف بدون حق رأی", c: "حفظ رابطه، توافق داوطلبانه" },
+                    { m: "داوری (Arbitration)", d: "صدور رأی الزام‌آور توسط داور یا مدیر ارشد", c: "سرعت بالا، احتمال نارضایتی یک طرف" },
+                    { m: "تسهیل‌گری (Facilitation)", d: "مدیریت فرآیند گفت‌وگوی گروهی", c: "افزایش شفافیت و مشارکت" },
+                    { m: "بازطراحی ساختاری", d: "اصلاح فرآیندها، منابع یا شرح وظایف", c: "حل ریشه‌ای تعارض‌های مکرر" }
+                ],
+                notes: "۱. توضیح علمی: بسته به شدت تعارض و بلوغ تیم، مدیر یکی از این پنج سازوکار را انتخاب می‌کند."
+            },
+            {
+                id: 21, act: "ACT IV — FROM THEORY TO PRACTICE", layout: "grid-six",
+                enTitle: "THE SKILLS THAT MATTER",
+                faTitle: "شش مهارت کلیدی مدیران موفق در حل تعارض",
+                items: [
+                    { title: "گوش‌دادن فعال", en: "Active Listening", desc: "شنیدن برای درک عمیق، نه صرفاً برای پاسخ دادن." },
+                    { title: "هوش هیجانی", en: "Emotional Intelligence", desc: "شناخت و مدیریت احساسات خود و طرف مقابل." },
+                    { title: "همدلی", en: "Empathy", desc: "توانایی دیدن مسئله از زاویه دید طرف دیگر." },
+                    { title: "ارتباط قاطعانه", en: "Assertive Communication", desc: "بیان صریح نیازها با احترام کامل به دیگران." },
+                    { title: "تفکر انتقادی", en: "Critical Thinking", desc: "تفکیک واقعیات از فرضیات و سوگیری‌های ذهنی." },
+                    { title: "حل مسئله", en: "Problem Solving", desc: "تبدیل تضادها به گزینه‌های عملی و قابل اجرا." }
+                ],
+                notes: "۱. توضیح علمی: مهارت‌های نرم (Soft Skills) در مدیریت تعارض حتی مهم‌تر از دانش فنی هستند."
+            },
+            {
+                id: 22, act: "ACT IV — FROM THEORY TO PRACTICE", layout: "grid-six",
+                enTitle: "PREVENTION",
+                faTitle: "چگونه از بروز تعارض مخرب پیشگیری کنیم؟",
+                items: [
+                    { title: "شفافیت نقش‌ها", en: "Role Clarity", desc: "تعیین دقیق حدود اختیارات و مسئولیت‌ها." },
+                    { title: "عدالت سازمانی", en: "Organizational Justice", desc: "انصاف در تخصیص منابع، پاداش و فرصت‌ها." },
+                    { title: "ارتباطات شفاف", en: "Transparent Comm.", desc: "جریان آزاد اطلاعات برای جلوگیری از شایعه." },
+                    { title: "بازخورد مستمر", en: "Continuous Feedback", desc: "حل اختلافات کوچک پیش از انباشته‌شدن." },
+                    { title: "اعتماد متقابل", en: "Trust", desc: "ایجاد فضای امنیت روانی در تیم‌ها." },
+                    { title: "فرهنگ سالم", en: "Healthy Culture", desc: "ترویج احترام متقابل و همکاری تیمی." }
+                ],
+                notes: "۱. توضیح علمی: پیشگیری همیشه کم‌هزینه‌تر از درمان است. سازمان‌های با عدالت و شفافیت بالا، کمترین تعارض مخرب را تجربه می‌کنند."
+            },
+            {
+                id: 23, act: "ACT IV — FROM THEORY TO PRACTICE", layout: "five-styles",
+                enTitle: "CONFLICT IN THE MODERN ORGANIZATION",
+                faTitle: "چالش‌های نوین تعارض در سازمان‌های امروز",
+                styles: [
+                    { name: "دورکاری و تیم‌های هیبریدی", desc: "کاهش نشانه‌های غیرکلامی و افزایش سوءتفاهم دیجیتال" },
+                    { name: "تفاوت‌های فرهنگی", desc: "کار در تیم‌های چندملیتی با هنجارهای ارتباطی متفاوت" },
+                    { name: "شکاف نسلی", desc: "تفاوت ارزش‌های کاری نسل‌های مختلف در یک محیط کار" },
+                    { name: "هوش مصنوعی (AI)", desc: "نگرانی از جایگزینی شغلی و تغییر فرآیندهای تصمیم‌گیری" },
+                    { name: "تحول دیجیتال", desc: "مقاومت در برابر تغییر سیستم‌ها و ساختارهای جدید" }
+                ],
+                notes: "۱. توضیح علمی: در سال ۱۴۰۵ و عصر هوش مصنوعی، نوع تعارض‌ها از فیزیکی به شناختی، فرهنگی و دیجیتال تغییر یافته است."
+            },
+
+            // ACT V — THE CASE STUDY
+            {
+                id: 24, act: "ACT V — THE CASE STUDY", layout: "case-cover",
+                enTitle: "THE 20% DISCOUNT\nDILEMMA",
+                faTitle: "مطالعه موردی: معضل تخفیف ۲۰ درصدی",
+                faText: "واحد فروش برای جذب مشتریان جدید خواهان تخفیف ۲۰ درصدی است؛ اما واحد مالی به دلیل کاهش حاشیه سود و ریسک مالی به‌شدت مخالف است.",
+                roles: ["Sales Manager", "Finance Manager", "CEO"],
+                notes: "۱. توضیح علمی: این یک تعارض کلاسیک میان‌گروهی (Intergroup) ناشی از ناسازگاری اهداف (Goal Incompatibility) بین رشد درآمد و حفظ سودآوری است."
+            },
+            {
+                id: 25, act: "ACT V — THE CASE STUDY", layout: "comparison-two",
+                enTitle: "TWO SIDES, TWO INTERESTS",
+                quote: "Both departments want the company to win — just with different metrics.",
+                leftTitle: "دیدگاه مدیر فروش", leftEn: "Sales Manager",
+                leftItems: ["جذب سریع مشتریان جدید", "افزایش سهم بازار و رقابت‌پذیری", "رشد درآمد کل سازمان"],
+                rightTitle: "دیدگاه مدیر مالی", rightEn: "Finance Manager",
+                rightItems: ["حفظ حاشیه سود خالص", "کنترل ریسک و جریان نقدینگی", "تضمین پایداری مالی بلندمدت"],
+                notes: "۱. تحلیل: هیچ‌کدام از دو مدیر دشمن سازمان نیستند؛ هر دو بر اساس شاخص‌های ارزیابی عملکرد (KPI) واحد خود استدلال می‌کنند."
+            },
+            {
+                id: 26, act: "ACT V — THE CASE STUDY", layout: "dialogue",
+                enTitle: "THE NEGOTIATION",
+                faTitle: "گفت‌وگوی کوتاه و واقعی در اتاق جلسه",
+                lines: [
+                    { role: "Sales Manager", text: "“We need a 20% discount to win new customers.”", fa: "برای جذب مشتریان جدید به ۲۰ درصد تخفیف نیاز داریم." },
+                    { role: "Finance Manager", text: "“That discount could damage our profit margin.”", fa: "این تخفیف می‌تواند حاشیه سود ما را به‌شدت آسیب بزند." },
+                    { role: "CEO", text: "“What if we test the discount with selected customers and measure the results?”", fa: "چه می‌شود اگر تخفیف را روی مشتریان منتخب آزمایش کنیم و نتایج را بسنجیم؟" }
+                ],
+                notes: "۱. تحلیل: مدیرعامل در اینجا نقش تسهیل‌گر (Facilitator) را بازی می‌کند و به جای طرفداری از یک موضع، یک گزینه خلاقانه و مبتنی بر داده پیشنهاد می‌دهد."
+            },
+            {
+                id: 27, act: "ACT V — THE CASE STUDY", layout: "process",
+                enTitle: "THE SOLUTION",
+                faTitle: "راه‌حل پیشنهادی مبتنی بر همکاری (برد-برد)",
+                steps: [
+                    { num: "01", title: "برنامه آزمایشی", en: "Pilot Program" },
+                    { num: "02", title: "بخش منتخب مشتریان", en: "Selected Segment" },
+                    { num: "03", title: "سقف تخفیف مشخص", en: "Discount Cap" },
+                    { num: "04", title: "پایش حاشیه سود", en: "Margin Monitoring" },
+                    { num: "05", title: "بازبینی عملکرد", en: "Performance Review" }
+                ],
+                notes: "۱. تحلیل: این راه‌حل هم دغدغه رشد فروش را پاسخ می‌دهد و هم ریسک مالی را کنترل می‌کند."
+            },
+            {
+                id: 28, act: "ACT V — THE CASE STUDY", layout: "takeaways",
+                enTitle: "KEY TAKEAWAYS",
+                faTitle: "پنج پیام کلیدی این ارائه",
+                items: [
+                    "Conflict is inevitable. — تعارض اجتناب‌ناپذیر است.",
+                    "Not every conflict is destructive. — هر تعارضی مخرب نیست.",
+                    "Interests matter more than positions. — منافع از مواضع مهم‌ترند.",
+                    "No single conflict style works everywhere. — هیچ سبک واحدی همه‌جا بهترین نیست.",
+                    "Good management transforms disagreement into progress. — مدیریت خوب، اختلاف را به پیشرفت تبدیل می‌کند."
+                ],
+                notes: "۱. جمع‌بندی: از حضار بخواهید این پنج جمله را به عنوان چک‌لیست ذهنی خود در تعاملات سازمانی آینده به خاطر بسپارند."
+            },
+            {
+                id: 29, act: "ACT V — THE CASE STUDY", layout: "closing",
+                enTitle: "THE END OF CONFLICT IS NOT AGREEMENT.\nIT IS UNDERSTANDING.",
+                faTitle: "پایان تعارض، توافق مطلق نیست؛ بلکه درک متقابل است.",
+                refs: [
+                    "Robbins, S. P., & Judge, T. A. — Organizational Behavior",
+                    "Thomas, K. W., & Kilmann, R. H. — Thomas-Kilmann Conflict Mode Instrument",
+                    "Rahim, M. A. — Managing Conflict in Organizations",
+                    "Fisher, R., & Ury, W. — Getting to Yes"
+                ],
+                notes: "۱. تشکر پایانی: با سپاس از توجه استاد گرامی جناب آقای داوود صالحی و همکلاسی‌های عزیز. آماده پاسخگویی به پرسش‌های شما هستیم."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE & NAVIGATION
+        // =========================================================================
+        let currentIndex = 0;
+
+        function renderSlide(index) {
+            currentIndex = index;
+            const slide = SLIDES[index];
+            const stage = document.getElementById('slide-stage');
+            
+            // Build HTML based on layout type
+            stage.innerHTML = `<div class="slide-enter w-full h-full flex flex-col justify-between p-8 md:p-14 relative">
+                ${getSlideHTML(slide)}
+                ${getSlideFooter(slide)}
+            </div>`;
+
+            // Update Toolbar & Footer UI
+            document.getElementById('slide-counter').textContent = `${String(slide.id).padStart(2, '0')} / ${SLIDES.length}`;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / SLIDES.length) * 100}%`;
+            document.getElementById('act-indicator').textContent = slide.act;
+            
+            // Update Speaker Notes
+            document.getElementById('notes-slide-num').textContent = slide.id;
+            document.getElementById('notes-content').textContent = slide.notes;
+            
+            updateDrawerHighlight();
+        }
+
+        function getSlideFooter(slide) {
+            if (slide.layout === 'cover') return '';
+            return `
+                <div class="pt-4 border-t border-ivory/10 flex items-center justify-between text-[11px] text-mutedGray z-10">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 bg-burgundy rounded-full"></span>
+                        <span class="ltr tracking-widest uppercase">${slide.act}</span>
+                    </div>
+                    <span class="ltr font-mono text-gold font-bold">${String(slide.id).padStart(2, '0')}</span>
+                </div>
+            `;
+        }
+
+        function getSlideHTML(s) {
+            switch (s.layout) {
+                case 'cover':
+                    return `
+                        <div class="flex-1 flex flex-col justify-between z-10">
+                            <div class="flex items-center justify-between border-b border-ivory/15 pb-4">
+                                <span class="text-xs text-gold font-semibold">${PROJECT_INFO.university}</span>
+                                <span class="ltr text-xs tracking-[0.25em] text-mutedGray">${PROJECT_INFO.year}</span>
+                            </div>
+                            <div class="my-auto py-6">
+                                <div class="w-16 h-1 bg-burgundy mb-6"></div>
+                                <h1 class="ltr text-5xl md:text-7xl font-black tracking-tight text-ivory leading-[0.95] whitespace-pre-line">${s.enTitle}</h1>
+                                <p class="ltr text-lg md:text-xl text-gold font-light mt-4 tracking-wide">${s.enSubtitle}</p>
+                                <p class="text-2xl md:text-3xl font-bold text-ivory/90 mt-5">${s.faTitle}</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-ivory/15 pt-5 text-xs text-mutedGray">
+                                <div>
+                                    <p class="text-ivory font-semibold">درس: <span class="text-gold">${PROJECT_INFO.course}</span></p>
+                                    <p class="mt-1">استاد: <span class="text-ivory">${PROJECT_INFO.professor}</span></p>
+                                </div>
+                                <div class="md:text-left text-[11px] leading-relaxed">
+                                    ${PROJECT_INFO.team.join('  •  ')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'question':
+                    return `
+                        <div class="flex-1 flex flex-col items-center justify-center text-center px-6">
+                            <span class="ltr text-xs tracking-[0.3em] text-burgundy font-bold mb-6 border border-burgundy/40 px-4 py-1.5 rounded-full">OPENING PROVOCATION</span>
+                            <h2 class="ltr text-4xl md:text-6xl font-black text-ivory tracking-tight whitespace-pre-line mb-8">${s.enTitle}</h2>
+                            <p class="text-2xl md:text-4xl font-bold text-gold leading-snug max-w-4xl">${s.faText}</p>
+                            <p class="text-sm md:text-base text-mutedGray mt-8 max-w-2xl">${s.subtext}</p>
+                        </div>
+                    `;
+                case 'definition':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-4xl md:text-5xl font-black text-ivory mb-2">${s.enTitle}</h2>
+                            <h3 class="text-xl font-bold text-gold mb-8">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                                <div class="md:col-span-7 bg-charcoalLight/80 border-r-4 border-burgundy p-6 rounded-xl">
+                                    <p class="text-xl md:text-2xl leading-relaxed text-ivory">${s.faText}</p>
+                                </div>
+                                <div class="md:col-span-5 space-y-4">
+                                    ${s.bullets.map((b, i) => `
+                                        <div class="flex items-center gap-4 bg-ivory/5 p-4 rounded-xl border border-ivory/10">
+                                            <span class="ltr font-mono text-2xl font-black text-gold">0${i+1}</span>
+                                            <span class="text-sm md:text-base text-ivory/90">${b}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'comparison-two':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-5xl font-black text-ivory mb-2">${s.enTitle}</h2>
+                            <p class="ltr text-sm md:text-base text-gold italic mb-8">${s.quote}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-charcoalLight border border-ivory/10 border-t-4 border-t-burgundy rounded-xl p-6">
+                                    <span class="ltr text-xs text-mutedGray tracking-wider uppercase">${s.leftEn}</span>
+                                    <h3 class="text-2xl font-bold text-ivory mt-1 mb-5">${s.leftTitle}</h3>
+                                    <ul class="space-y-3 text-base text-ivory/90">
+                                        ${s.leftItems.map(it => `<li class="flex items-center gap-3"><span class="w-2 h-2 bg-burgundy rounded-full"></span>${it}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="bg-charcoalLight border border-ivory/10 border-t-4 border-t-gold rounded-xl p-6">
+                                    <span class="ltr text-xs text-mutedGray tracking-wider uppercase">${s.rightEn}</span>
+                                    <h3 class="text-2xl font-bold text-gold mt-1 mb-5">${s.rightTitle}</h3>
+                                    <ul class="space-y-3 text-base text-ivory/90">
+                                        ${s.rightItems.map(it => `<li class="flex items-center gap-3"><span class="w-2 h-2 bg-gold rounded-full"></span>${it}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'three-cols':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-5xl font-black text-ivory mb-2">${s.enTitle}</h2>
+                            <h3 class="text-lg font-bold text-gold mb-8">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                ${s.cols.map(c => `
+                                    <div class="bg-charcoalLight border border-ivory/10 rounded-xl p-6 flex flex-col justify-between">
+                                        <div>
+                                            <span class="ltr text-5xl font-black text-burgundy/80">${c.num}</span>
+                                            <h4 class="text-xl font-bold text-ivory mt-4">${c.title}</h4>
+                                            <span class="ltr text-xs text-gold block mb-3">${c.en}</span>
+                                            <p class="text-sm leading-relaxed text-ivory/80">${c.desc}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'levels':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-5xl font-black text-ivory mb-2">${s.enTitle}</h2>
+                            <h3 class="text-lg font-bold text-gold mb-8">${s.faTitle}</h3>
+                            <div class="space-y-3">
+                                ${s.levels.map((l, i) => `
+                                    <div class="flex items-center gap-5 bg-charcoalLight border border-ivory/10 p-4 rounded-xl" style="margin-right: ${i * 20}px;">
+                                        <span class="ltr px-3 py-1 bg-burgundy text-ivory font-mono font-bold rounded-lg text-sm">${l.code}</span>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-ivory">${l.name}</h4>
+                                            <p class="text-sm text-mutedGray">${l.desc}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'grid-six':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                ${s.items.map((it, i) => `
+                                    <div class="bg-charcoalLight/90 border border-ivory/10 hover:border-gold/40 p-4 rounded-xl transition">
+                                        <span class="ltr text-xs font-mono text-gold font-bold">0${i+1}</span>
+                                        <h4 class="text-base font-bold text-ivory mt-1">${it.title}</h4>
+                                        <span class="ltr text-[11px] text-burgundy font-semibold block mb-2">${it.en}</span>
+                                        <p class="text-xs text-mutedGray leading-relaxed">${it.desc}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'cycle':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-5xl font-black text-ivory mb-2">${s.enTitle}</h2>
+                            <h3 class="text-lg font-bold text-gold mb-8">${s.faTitle}</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                ${s.steps.map((st, i) => `
+                                    <div class="bg-charcoalLight border border-gold/25 p-5 rounded-xl text-center relative">
+                                        <span class="text-base font-bold text-ivory">${st}</span>
+                                        ${i < 5 ? `<div class="hidden md:block absolute -left-3 top-1/2 -translate-y-1/2 text-burgundy font-black text-xl">←</div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'tki-matrix':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                <div class="md:col-span-7 flex justify-center">
+                                    <svg viewBox="0 0 400 280" class="w-full max-w-md bg-charcoalLight rounded-xl border border-ivory/15 p-3">
+                                        <!-- Axes -->
+                                        <line x1="50" y1="230" x2="370" y2="230" stroke="#A8A2A3" stroke-width="2"/>
+                                        <line x1="50" y1="230" x2="50" y2="20" stroke="#A8A2A3" stroke-width="2"/>
+                                        <text x="210" y="262" fill="#B89A68" font-size="12" text-anchor="middle" font-weight="bold">COOPERATIVENESS (همکاری)</text>
+                                        <text x="20" y="130" fill="#B89A68" font-size="12" text-anchor="middle" font-weight="bold" transform="rotate(-90 20 130)">ASSERTIVENESS (قاطعیت)</text>
+                                        <!-- 5 Modes -->
+                                        <rect x="65" y="35" width="95" height="55" rx="8" fill="#701F35"/>
+                                        <text x="112" y="67" fill="#F5F0E9" font-size="11" text-anchor="middle" font-weight="bold">Competing</text>
+                                        <rect x="260" y="35" width="95" height="55" rx="8" fill="#B89A68"/>
+                                        <text x="307" y="67" fill="#242326" font-size="11" text-anchor="middle" font-weight="bold">Collaborating</text>
+                                        <rect x="162" y="102" width="95" height="55" rx="8" fill="#302C30" stroke="#B89A68"/>
+                                        <text x="210" y="134" fill="#F5F0E9" font-size="11" text-anchor="middle" font-weight="bold">Compromising</text>
+                                        <rect x="65" y="165" width="95" height="55" rx="8" fill="#302C30" stroke="#A8A2A3"/>
+                                        <text x="112" y="197" fill="#A8A2A3" font-size="11" text-anchor="middle" font-weight="bold">Avoiding</text>
+                                        <rect x="260" y="165" width="95" height="55" rx="8" fill="#481321"/>
+                                        <text x="307" y="197" fill="#F5F0E9" font-size="11" text-anchor="middle" font-weight="bold">Accommodating</text>
+                                    </svg>
+                                </div>
+                                <div class="md:col-span-5 space-y-3 text-sm text-ivory/90 leading-relaxed">
+                                    <div class="p-4 bg-charcoalLight border-r-4 border-burgundy rounded-lg">
+                                        <strong class="text-gold block mb-1">محور عمودی: قاطعیت (Assertiveness)</strong>
+                                        میزان تلاش فرد برای برآوردن نیازها و منافع خود.
+                                    </div>
+                                    <div class="p-4 bg-charcoalLight border-r-4 border-gold rounded-lg">
+                                        <strong class="text-gold block mb-1">محور افقی: همکاری (Cooperativeness)</strong>
+                                        میزان تلاش فرد برای برآوردن نیازها و منافع طرف مقابل.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'five-styles':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="space-y-3">
+                                ${s.styles.map((st, i) => `
+                                    <div class="flex items-center justify-between bg-charcoalLight border border-ivory/10 px-5 py-3.5 rounded-xl">
+                                        <div class="flex items-center gap-4">
+                                            <span class="ltr font-mono text-lg font-black text-burgundy">0${i+1}</span>
+                                            <span class="text-base font-bold text-ivory">${st.name}</span>
+                                        </div>
+                                        <span class="text-xs md:text-sm text-mutedGray">${st.desc}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'rahim':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                                ${s.styles.map(st => `
+                                    <div class="bg-charcoalLight border-t-4 border-t-burgundy p-4 rounded-xl text-center">
+                                        <h4 class="text-sm font-bold text-ivory mb-2">${st.name}</h4>
+                                        <span class="ltr text-[11px] text-gold">${st.note}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'blanchard':
+                case 'four-grid':
+                    const list = s.steps || s.cards;
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${list.map(c => `
+                                    <div class="bg-charcoalLight border border-ivory/10 p-5 rounded-xl flex items-start gap-4">
+                                        <span class="ltr text-3xl font-black text-burgundy">${c.num}</span>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-ivory">${c.title}</h4>
+                                            ${c.en ? `<span class="ltr text-xs text-gold block mb-1">${c.en}</span>` : ''}
+                                            <p class="text-sm text-mutedGray leading-relaxed">${c.desc}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'table':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="bg-charcoalLight border border-ivory/15 rounded-xl overflow-hidden">
+                                <table class="w-full text-right text-sm">
+                                    <thead class="bg-burgundy/40 text-ivory">
+                                        <tr>
+                                            <th class="p-3.5">روش</th>
+                                            <th class="p-3.5">تعریف کوتاه</th>
+                                            <th class="p-3.5">ویژگی کلیدی</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-ivory/10">
+                                        ${s.rows.map(r => `
+                                            <tr>
+                                                <td class="p-3.5 font-bold text-gold">${r.m}</td>
+                                                <td class="p-3.5 text-ivory/90">${r.d}</td>
+                                                <td class="p-3.5 text-mutedGray">${r.c}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                case 'case-cover':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <span class="ltr text-xs tracking-[0.25em] text-gold font-bold mb-3">CASE STUDY — ACT V</span>
+                            <h2 class="ltr text-5xl md:text-6xl font-black text-ivory leading-tight whitespace-pre-line mb-4">${s.enTitle}</h2>
+                            <h3 class="text-2xl font-bold text-burgundy mb-6">${s.faTitle}</h3>
+                            <p class="text-lg md:text-xl text-ivory/90 max-w-3xl leading-relaxed bg-charcoalLight/80 p-6 rounded-xl border-r-4 border-gold">${s.faText}</p>
+                            <div class="flex flex-wrap gap-3 mt-6">
+                                ${s.roles.map(r => `<span class="ltr px-4 py-1.5 bg-burgundy/30 border border-burgundy text-xs font-bold rounded-full text-ivory">${r}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'dialogue':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="space-y-4">
+                                ${s.lines.map(l => `
+                                    <div class="bg-charcoalLight border border-ivory/10 p-5 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                        <span class="ltr text-xs font-black tracking-wider uppercase px-3 py-1 bg-burgundy/40 text-gold rounded-md w-fit">${l.role}</span>
+                                        <div class="flex-1">
+                                            <p class="ltr text-base md:text-lg font-semibold text-ivory text-left">${l.text}</p>
+                                            <p class="text-sm text-mutedGray mt-1">${l.fa}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'process':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-8">${s.faTitle}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                                ${s.steps.map(st => `
+                                    <div class="bg-charcoalLight border border-gold/30 p-5 rounded-xl text-center">
+                                        <span class="ltr text-3xl font-black text-burgundy block mb-3">${st.num}</span>
+                                        <h4 class="text-base font-bold text-ivory">${st.title}</h4>
+                                        <span class="ltr text-xs text-gold block mt-1">${st.en}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'takeaways':
+                    return `
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h2 class="ltr text-3xl md:text-4xl font-black text-ivory mb-1">${s.enTitle}</h2>
+                            <h3 class="text-base font-bold text-gold mb-6">${s.faTitle}</h3>
+                            <div class="space-y-3">
+                                ${s.items.map((it, i) => `
+                                    <div class="flex items-center gap-4 bg-charcoalLight p-4 rounded-xl border-r-4 border-burgundy">
+                                        <span class="ltr font-mono text-2xl font-black text-gold">0${i+1}</span>
+                                        <span class="text-base md:text-lg text-ivory">${it}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                case 'closing':
+                    return `
+                        <div class="flex-1 flex flex-col justify-between py-4 text-center">
+                            <div class="my-auto">
+                                <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
+                                <h2 class="ltr text-3xl md:text-5xl font-black text-ivory leading-tight whitespace-pre-line">${s.enTitle}</h2>
+                                <p class="text-xl md:text-2xl font-bold text-gold mt-5">${s.faTitle}</p>
+                            </div>
+                            <div class="border-t border-ivory/15 pt-4 text-left">
+                                <span class="ltr text-[10px] tracking-widest text-mutedGray block mb-2">SELECTED REFERENCES:</span>
+                                <div class="ltr grid grid-cols-1 md:grid-cols-2 gap-1 text-[11px] text-ivory/75">
+                                    ${s.refs.map(r => `<div>• ${r}</div>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        // =========================================================================
+        // 3. UI CONTROLS (Keyboard, Drawer, Notes, Fullscreen, Toast)
+        // =========================================================================
+        function nextSlide() {
+            if (currentIndex < SLIDES.length - 1) renderSlide(currentIndex + 1);
+        }
+        function prevSlide() {
+            if (currentIndex > 0) renderSlide(currentIndex - 1);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            }
+        });
+
+        function toggleNotes() {
+            document.getElementById('notes-panel').classList.toggle('hidden');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function toggleDrawer() {
+            document.getElementById('slide-drawer').classList.toggle('hidden');
+        }
+
+        function populateDrawer() {
+            const list = document.getElementById('drawer-list');
+            list.innerHTML = SLIDES.map((s, idx) => `
+                <button onclick="renderSlide(${idx}); toggleDrawer();" id="drawer-item-${idx}"
+                    class="w-full text-right p-3 rounded-lg border border-ivory/5 hover:border-gold/40 hover:bg-charcoal transition flex items-center justify-between gap-3">
+                    <span class="ltr font-mono text-xs text-gold font-bold">${String(s.id).padStart(2, '0')}</span>
+                    <div class="flex-1 truncate">
+                        <div class="ltr text-xs font-bold text-ivory truncate text-left">${s.enTitle.replace(/\n/g, ' ')}</div>
+                        <div class="text-[11px] text-mutedGray truncate">${s.faTitle || s.act}</div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function updateDrawerHighlight() {
+            SLIDES.forEach((_, idx) => {
+                const el = document.getElementById(`drawer-item-${idx}`);
+                if (!el) return;
+                if (idx === currentIndex) {
+                    el.classList.add('bg-burgundy/30', 'border-gold/50');
+                } else {
+                    el.classList.remove('bg-burgundy/30', 'border-gold/50');
+                }
+            });
+        }
+
+        function showToast(msg, duration = 3000) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), duration);
+        }
+
+        // =========================================================================
+        // 4. REAL EDITABLE PPTX EXPORT ENGINE (PptxGenJS)
+        // =========================================================================
+        async function exportToPPTX() {
+            const btn = document.getElementById('btn-export');
+            btn.disabled = true;
+            showToast('در حال تولید فایل واقعی و قابل ویرایش PPTX (۲۹ اسلاید)...', 5000);
+
+            try {
+                const pptx = new PptxGenJS();
+                pptx.layout = 'LAYOUT_16x9';
+                pptx.author = 'Islamic Azad University - South Tehran Branch';
+                pptx.title = PROJECT_INFO.title;
+                pptx.subject = PROJECT_INFO.persianTitle;
+
+                const COLORS = {
+                    charcoal: '242326',
+                    charcoalLight: '302C30',
+                    burgundy: '701F35',
+                    ivory: 'F5F0E9',
+                    gold: 'B89A68',
+                    gray: 'A8A2A3'
+                };
+
+                SLIDES.forEach((s) => {
+                    const slide = pptx.addSlide();
+                    slide.background = { color: COLORS.charcoal };
+
+                    // Add Speaker Notes
+                    if (s.notes) {
+                        slide.addNotes(s.notes);
+                    }
+
+                    // Top subtle burgundy accent line
+                    slide.addShape(pptx.ShapeType.rect, {
+                        x: 0.6, y: 0.45, w: 0.8, h: 0.06,
+                        fill: { color: COLORS.burgundy }, line: { color: COLORS.burgundy }
+                    });
+
+                    // Slide Number & Act Footer (except cover)
+                    if (s.layout !== 'cover') {
+                        slide.addText(s.act, {
+                            x: 0.6, y: 5.15, w: 6.5, h: 0.3,
+                            fontSize: 9, color: COLORS.gray, fontFace: 'Inter'
+                        });
+                        slide.addText(String(s.id).padStart(2, '0'), {
+                            x: 8.8, y: 5.15, w: 0.6, h: 0.3,
+                            fontSize: 10, color: COLORS.gold, bold: true, align: 'right', fontFace: 'Inter'
+                        });
+                    }
+
+                    // Render Slide Content as Real Editable Text & Shapes
+                    if (s.layout === 'cover') {
+                        slide.addText(PROJECT_INFO.university, {
+                            x: 0.6, y: 0.6, w: 8.8, h: 0.4,
+                            fontSize: 11, color: COLORS.gold, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                        slide.addText(s.enTitle, {
+                            x: 0.6, y: 1.4, w: 8.8, h: 1.8,
+                            fontSize: 48, bold: true, color: COLORS.ivory, fontFace: 'Inter'
+                        });
+                        slide.addText(s.enSubtitle, {
+                            x: 0.6, y: 3.1, w: 8.8, h: 0.4,
+                            fontSize: 16, color: COLORS.gold, fontFace: 'Inter'
+                        });
+                        slide.addText(s.faTitle, {
+                            x: 0.6, y: 3.6, w: 8.8, h: 0.6,
+                            fontSize: 22, bold: true, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                        slide.addText(`درس: ${PROJECT_INFO.course}  |  استاد: ${PROJECT_INFO.professor}  |  ${PROJECT_INFO.year}`, {
+                            x: 0.6, y: 4.5, w: 8.8, h: 0.35,
+                            fontSize: 11, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                        slide.addText(PROJECT_INFO.team.join('  •  '), {
+                            x: 0.6, y: 4.9, w: 8.8, h: 0.4,
+                            fontSize: 9.5, color: COLORS.gray, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                    } else if (s.layout === 'question') {
+                        slide.addText(s.enTitle, {
+                            x: 0.6, y: 1.2, w: 8.8, h: 1.4,
+                            fontSize: 42, bold: true, color: COLORS.ivory, align: 'center', fontFace: 'Inter'
+                        });
+                        slide.addText(s.faText, {
+                            x: 0.8, y: 2.8, w: 8.4, h: 1.1,
+                            fontSize: 22, bold: true, color: COLORS.gold, align: 'center', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                        slide.addText(s.subtext, {
+                            x: 1.2, y: 4.0, w: 7.6, h: 0.5,
+                            fontSize: 13, color: COLORS.gray, align: 'center', rtlMode: true, fontFace: 'Vazirmatn'
+                        });
+                    } else {
+                        // Standard Header for Content Slides
+                        slide.addText(s.enTitle.replace(/\n/g, ' '), {
+                            x: 0.6, y: 0.6, w: 8.8, h: 0.65,
+                            fontSize: 28, bold: true, color: COLORS.ivory, fontFace: 'Inter'
+                        });
+                        if (s.faTitle) {
+                            slide.addText(s.faTitle, {
+                                x: 0.6, y: 1.2, w: 8.8, h: 0.4,
+                                fontSize: 15, bold: true, color: COLORS.gold, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+
+                        // Layout-specific body content
+                        if (s.faText) {
+                            slide.addShape(pptx.ShapeType.rect, {
+                                x: 0.6, y: 1.85, w: 8.8, h: 1.5,
+                                fill: { color: COLORS.charcoalLight }, line: { color: COLORS.burgundy, width: 1.5 }
+                            });
+                            slide.addText(s.faText, {
+                                x: 0.9, y: 2.0, w: 8.2, h: 1.2,
+                                fontSize: 16, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.leftItems && s.rightItems) {
+                            // Two-column comparison
+                            slide.addShape(pptx.ShapeType.rect, {
+                                x: 0.6, y: 1.85, w: 4.2, h: 2.8,
+                                fill: { color: COLORS.charcoalLight }, line: { color: COLORS.burgundy, width: 1 }
+                            });
+                            slide.addText(s.leftTitle, {
+                                x: 0.8, y: 2.0, w: 3.8, h: 0.4,
+                                fontSize: 16, bold: true, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                            slide.addText(s.leftItems.map(i => `• ${i}`).join('\n'), {
+                                x: 0.8, y: 2.55, w: 3.8, h: 1.8,
+                                fontSize: 13, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+
+                            slide.addShape(pptx.ShapeType.rect, {
+                                x: 5.2, y: 1.85, w: 4.2, h: 2.8,
+                                fill: { color: COLORS.charcoalLight }, line: { color: COLORS.gold, width: 1 }
+                            });
+                            slide.addText(s.rightTitle, {
+                                x: 5.4, y: 2.0, w: 3.8, h: 0.4,
+                                fontSize: 16, bold: true, color: COLORS.gold, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                            slide.addText(s.rightItems.map(i => `• ${i}`).join('\n'), {
+                                x: 5.4, y: 2.55, w: 3.8, h: 1.8,
+                                fontSize: 13, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.cols) {
+                            s.cols.forEach((c, idx) => {
+                                const xPos = 0.6 + idx * 3.0;
+                                slide.addShape(pptx.ShapeType.rect, {
+                                    x: xPos, y: 1.85, w: 2.8, h: 2.8,
+                                    fill: { color: COLORS.charcoalLight }, line: { color: COLORS.gold, width: 0.5 }
+                                });
+                                slide.addText(c.num, { x: xPos + 0.2, y: 2.0, w: 2.4, h: 0.5, fontSize: 26, bold: true, color: COLORS.burgundy, fontFace: 'Inter' });
+                                slide.addText(c.title, { x: xPos + 0.2, y: 2.55, w: 2.4, h: 0.4, fontSize: 14, bold: true, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn' });
+                                slide.addText(c.desc, { x: xPos + 0.2, y: 3.05, w: 2.4, h: 1.4, fontSize: 11, color: COLORS.gray, align: 'right', rtlMode: true, fontFace: 'Vazirmatn' });
+                            });
+                        }
+                        if (s.items && !s.cols) {
+                            const txt = s.items.map((it, idx) => typeof it === 'string' ? `${idx+1}. ${it}` : `${idx+1}. ${it.title}: ${it.desc}`).join('\n\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.85, w: 8.4, h: 2.9,
+                                fontSize: 13, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.steps) {
+                            const txt = s.steps.map((st, idx) => typeof st === 'string' ? st : `${st.num || idx+1}. ${st.title} (${st.en || ''})`).join('\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.9, w: 8.4, h: 2.8,
+                                fontSize: 14, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.styles) {
+                            const txt = s.styles.map((st, idx) => `${idx+1}. ${st.name} — ${st.desc || st.note}`).join('\n\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.9, w: 8.4, h: 2.8,
+                                fontSize: 14, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.levels) {
+                            const txt = s.levels.map(l => `${l.code} | ${l.name}: ${l.desc}`).join('\n\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.9, w: 8.4, h: 2.8,
+                                fontSize: 14, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.cards) {
+                            const txt = s.cards.map(c => `${c.num}. ${c.title}: ${c.desc}`).join('\n\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.9, w: 8.4, h: 2.8,
+                                fontSize: 14, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.lines) {
+                            const txt = s.lines.map(l => `[${l.role}] ${l.text}\n${l.fa}`).join('\n\n');
+                            slide.addText(txt, {
+                                x: 0.8, y: 1.9, w: 8.4, h: 2.8,
+                                fontSize: 13, color: COLORS.ivory, align: 'right', rtlMode: true, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.rows) {
+                            const tableData = s.rows.map(r => [
+                                { text: r.m, options: { bold: true, color: COLORS.gold, rtlMode: true } },
+                                { text: r.d, options: { color: COLORS.ivory, rtlMode: true } },
+                                { text: r.c, options: { color: COLORS.gray, rtlMode: true } }
+                            ]);
+                            slide.addTable(tableData, {
+                                x: 0.6, y: 1.85, w: 8.8, h: 2.7,
+                                fill: { color: COLORS.charcoalLight },
+                                border: { pt: 0.5, color: COLORS.gray },
+                                fontSize: 12, fontFace: 'Vazirmatn'
+                            });
+                        }
+                        if (s.refs) {
+                            slide.addText(s.refs.map(r => `• ${r}`).join('\n'), {
+                                x: 0.8, y: 2.4, w: 8.4, h: 2.0,
+                                fontSize: 12, color: COLORS.ivory, fontFace: 'Inter'
+                            });
+                        }
+                    }
+                });
+
+                await pptx.writeFile({ fileName: 'THE_ART_OF_CONFLICT_PRESENTATION.pptx' });
+                showToast('فایل THE_ART_OF_CONFLICT_PRESENTATION.pptx با موفقیت دانلود شد!', 4000);
+            } catch (err) {
+                console.error(err);
+                showToast('خطا در تولید فایل PPTX. لطفاً اتصال اینترنت را بررسی کنید.', 4000);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // Initialize App
+        window.onload = function() {
+            populateDrawer();
+            renderSlide(0);
+        };
+    </script>
+</body>
+</html>
